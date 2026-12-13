@@ -11,7 +11,7 @@ export function Hero({ lang }) {
       className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl flex-col justify-center px-4 py-16 md:py-24 mt-12"
     >
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-        {/* Coluna Esquerda: Textos e Ações */}
+
         <div className="lg:col-span-7">
           <h1
             id="home-heading"
@@ -43,7 +43,6 @@ export function Hero({ lang }) {
             )}
           </p>
 
-          {/* Botões Principais */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projetos"
@@ -60,7 +59,6 @@ export function Hero({ lang }) {
             </a>
           </div>
 
-          {/* Redes Sociais com hover neon */}
           <div className="mt-14 flex items-center gap-5 text-slate-400">
             <a
               href="https://github.com/SEU-USUARIO"
@@ -91,8 +89,8 @@ export function Hero({ lang }) {
             </a>
 
             <a
-              href="mailto:jonathanbardanca1@gmail.com"
-              aria-label="Enviar e-mail para Jonathan Bardança"
+              href="#contato"
+              aria-label={t.contactFormAria}
               className="transition duration-300 hover:text-sky-400 hover:drop-shadow-[0_0_10px_rgba(56,189,248,0.8)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
             >
               <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
@@ -102,16 +100,14 @@ export function Hero({ lang }) {
           </div>
         </div>
 
-        {/* Coluna Direita: Foto + Feixe de Luz Subindo para se encontrar com a do topo */}
         <div className="flex justify-center lg:col-span-5 lg:justify-end">
           <div className="relative">
-            {/* Feixe de luz subindo da foto e fixando aceso */}
+
             <div
               aria-hidden="true"
               className="pointer-events-none -z-10 absolute -top-36 right-4 h-80 w-80 rounded-full bg-sky-500/30 blur-[100px] animate-light-up"
             />
 
-            {/* Glow azul atrás da foto */}
             <div
               aria-hidden="true"
               className="absolute -inset-2 rounded-full bg-sky-500/30 blur-2xl"
@@ -128,7 +124,6 @@ export function Hero({ lang }) {
               />
             </div>
 
-            {/* Badge de status */}
             <div className="absolute bottom-2 left-2 flex items-center gap-2 rounded-full border border-slate-700/80 bg-[#071021]/95 px-4 py-1.5 shadow-lg backdrop-blur-md z-40">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />
@@ -142,7 +137,6 @@ export function Hero({ lang }) {
         </div>
       </div>
 
-      {/* Scroll e Seta */}
       <div className="mt-14 flex flex-col items-center justify-center">
         <span className="text-slate-400 font-display text-[10px] tracking-[0.18em]">SCROLL</span>
         <a

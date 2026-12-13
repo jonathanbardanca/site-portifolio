@@ -4,8 +4,6 @@ import { translations } from '../utils/translations.js';
 export function Projetos({ lang }) {
   const t = translations[lang].projetos;
   const [activeTab, setActiveTab] = useState('estudos');
-
-  // Filtra os projetos com base na aba selecionada
   const filteredProjects = t.items.filter((item) => item.category === activeTab);
 
   return (
@@ -14,14 +12,14 @@ export function Projetos({ lang }) {
       aria-labelledby="projetos-heading"
       className="relative bg-[#060F1F] py-24 px-4 overflow-hidden"
     >
-      {/* Efeito de luz difusa nascendo na ponta superior esquerda (mesmo padrão da seção Sobre) */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-16 -left-16 h-[500px] w-[500px] rounded-full bg-sky-500/20 blur-[130px] animate-light-down"
       />
 
       <div className="mx-auto max-w-6xl">
-        {/* Cabeçalho da Seção */}
+
         <div className="mb-10">
           <span className="font-mono text-xs font-semibold tracking-wider text-sky-400 uppercase">
             {t.sectionTag}
@@ -34,7 +32,6 @@ export function Projetos({ lang }) {
           </h2>
         </div>
 
-        {/* Abas de Navegação (Estudos de caso / Autorais) */}
         <div className="mb-12 flex items-center gap-3">
           <button
             onClick={() => setActiveTab('estudos')}
@@ -59,14 +56,13 @@ export function Projetos({ lang }) {
           </button>
         </div>
 
-        {/* Grid de Projetos */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {filteredProjects.map((project) => (
             <div
               key={project.id}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-400/40 hover:shadow-[0_0_35px_rgba(56,189,248,0.25)]"
             >
-              {/* Área do Banner / Imagem do Projeto (Gradiente Azul com Placeholder) */}
+
               <div className="relative h-64 w-full bg-gradient-to-br from-sky-600 via-sky-500 to-cyan-600 p-6 flex items-end overflow-hidden">
                 <div className="absolute inset-0 bg-black/10" />
                 <span className="relative font-mono text-xs tracking-wider text-white/90 bg-slate-950/30 px-3 py-1 rounded-md backdrop-blur-sm">
@@ -74,7 +70,6 @@ export function Projetos({ lang }) {
                 </span>
               </div>
 
-              {/* Conteúdo do Card */}
               <div className="flex flex-col flex-grow p-6 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-display text-xl font-semibold text-white group-hover:text-sky-400 transition-colors">
@@ -95,7 +90,6 @@ export function Projetos({ lang }) {
                   {project.description}
                 </p>
 
-                {/* Tags de Tecnologias */}
                 <div className="mt-6 flex flex-wrap gap-2">
                   {project.tags.map((tag, idx) => (
                     <span

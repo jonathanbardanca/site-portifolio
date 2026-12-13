@@ -29,10 +29,11 @@ export default function App() {
         <Tecnologias lang={lang} />
         <Projetos lang={lang} />
         <Experiencias lang={lang} />
-        <Contato lang={lang} />
       </main>
 
-      <footer></footer>
+      <footer>
+        <Contato lang={lang} />
+      </footer>
     </div>
   );
 }

@@ -9,14 +9,14 @@ export function Sobre({ lang }) {
       aria-labelledby="sobre-heading"
       className="relative bg-[#060F1F] py-24 px-4 overflow-hidden"
     >
-      {/* Efeito de luz difusa nascendo na ponta superior esquerda */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-16 -left-16 h-[500px] w-[500px] rounded-full bg-sky-500/20 blur-[130px] animate-light-down"
       />
 
       <div className="mx-auto max-w-6xl">
-        {/* Cabeçalho da Seção com Tag e Título H2 */}
+
         <div className="mb-14">
           <span className="font-mono text-xs font-semibold tracking-wider text-sky-400 uppercase">
             {t.sectionTag}
@@ -29,12 +29,10 @@ export function Sobre({ lang }) {
           </h2>
         </div>
 
-        {/* Grid Principal: Esquerda (Textos + Badges + Citação) | Direita (Cards Empilhados) */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
-          
-          {/* Coluna Esquerda */}
+
           <div className="lg:col-span-6 space-y-8">
-            {/* Parágrafos de Apresentação */}
+
             <div className="space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
               <p>
                 {t.p1Part1}
@@ -44,7 +42,6 @@ export function Sobre({ lang }) {
               <p>{t.p2}</p>
             </div>
 
-            {/* Badges / Pills */}
             <div className="flex flex-wrap gap-2.5">
               {t.badges.map((badge, idx) => (
                 <span
@@ -56,7 +53,6 @@ export function Sobre({ lang }) {
               ))}
             </div>
 
-            {/* Citação com barra lateral azul */}
             <div className="border-l-2 border-sky-500 pl-5 py-1">
               <blockquote className="font-display text-lg sm:text-xl font-medium text-white italic tracking-wide">
                 {t.quote}
@@ -64,7 +60,6 @@ export function Sobre({ lang }) {
             </div>
           </div>
 
-          {/* Coluna Direita: Cards Empilhados */}
           <div className="lg:col-span-6 flex flex-col gap-4">
             {t.cards.map((card, index) => (
               <div
@@ -72,7 +67,7 @@ export function Sobre({ lang }) {
                 className="group relative flex items-center justify-between rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-400/40 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)]"
               >
                 <div className="flex items-center gap-5">
-                  {/* Ícone Estilizado */}
+
                   <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20 group-hover:border-sky-400/50 transition-colors">
                     {index === 0 && (
                       <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
@@ -91,7 +86,6 @@ export function Sobre({ lang }) {
                     )}
                   </div>
 
-                  {/* Títulos e Descrições */}
                   <div>
                     <h3 className="text-lg font-semibold text-white group-hover:text-sky-400 transition-colors">
                       {card.title}
@@ -102,7 +96,6 @@ export function Sobre({ lang }) {
                   </div>
                 </div>
 
-                {/* Número do Card (01, 02, 03) */}
                 <span className="font-mono text-sm font-semibold text-sky-400/80 shrink-0 ml-4">
                   {card.num}
                 </span>

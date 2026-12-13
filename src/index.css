@@ -9,7 +9,7 @@
 
 @utility container {
   width: 100%;
-  max-width: 1040px; /* Largura cravada do conteúdo central */
+  max-width: 1040px;
   margin: 0 auto;
 }
 

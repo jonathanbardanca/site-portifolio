@@ -4,9 +4,107 @@ import { translations } from '../utils/translations.js';
 export function Contato({ lang }) {
   const t = translations[lang].contato;
   const [isLit, setIsLit] = useState(false);
+  const [submissionState, setSubmissionState] = useState('idle');
+  const [fieldErrors, setFieldErrors] = useState({});
   const sectionRef = useRef(null);
 
-  // IntersectionObserver para acender o neon da base suavemente ao chegar na seção
+  const validateField = (field, value, emailIsInvalid = false) => {
+    const normalizedValue = value.trim();
+
+    if (!normalizedValue) return t.requiredFieldError;
+
+    if (field === 'name' && normalizedValue.length < 2) {
+      return t.nameValidationError;
+    }
+
+    if (field === 'email' && emailIsInvalid) {
+      return t.emailValidationError;
+    }
+
+    if (field === 'message' && normalizedValue.length < 10) {
+      return t.messageMinValidationError;
+    }
+
+    return '';
+  };
+
+  const handleFieldBlur = (event) => {
+    const input = event.currentTarget;
+    const { name, value } = input;
+    const emailIsInvalid = name === 'email' && input.validity.typeMismatch;
+
+    setFieldErrors((current) => ({
+      ...current,
+      [name]: validateField(name, value, emailIsInvalid),
+    }));
+  };
+
+  const handleFieldChange = (event) => {
+    const input = event.currentTarget;
+    const { name, value } = input;
+    const emailIsInvalid = name === 'email' && input.validity.typeMismatch;
+
+    setSubmissionState('idle');
+    if (fieldErrors[name]) {
+      setFieldErrors((current) => ({
+        ...current,
+        [name]: validateField(name, value, emailIsInvalid),
+      }));
+    }
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (submissionState === 'sending') return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+    const inputs = {
+      name: form.elements.namedItem('name'),
+      email: form.elements.namedItem('email'),
+      message: form.elements.namedItem('message'),
+    };
+    const emailIsInvalid = inputs.email.validity.typeMismatch;
+    const errors = {
+      name: validateField('name', name),
+      email: validateField('email', email, emailIsInvalid),
+      message: validateField('message', message),
+    };
+
+    setFieldErrors(errors);
+
+    if (Object.values(errors).some(Boolean)) {
+      setSubmissionState('invalid');
+      inputs[Object.keys(errors).find((field) => errors[field])].focus();
+      return;
+    }
+
+    formData.set('name', name);
+    formData.set('email', email);
+    formData.set('message', message);
+    setSubmissionState('sending');
+
+    try {
+      const response = await fetch('https://formspree.io/f/xqpbqklv', {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' },
+      });
+
+      if (!response.ok) throw new Error('Form submission failed');
+
+      form.reset();
+      setFieldErrors({});
+      setSubmissionState('success');
+    } catch {
+      setSubmissionState('error');
+    }
+  };
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -41,8 +139,7 @@ export function Contato({ lang }) {
       className="relative bg-[#060F1F] pt-24 pb-2 px-4 overflow-hidden"
     >
       <div className="mx-auto max-w-6xl relative z-10 py-24">
-        
-        {/* Cabeçalho da Seção */}
+
         <div className="mb-16">
           <span className="font-mono text-xs font-semibold tracking-wider text-sky-400 uppercase">
             {t.sectionTag}
@@ -56,20 +153,14 @@ export function Contato({ lang }) {
           </h2>
         </div>
 
-        {/* Conteúdo Principal: Esquerda (Cards de Contato) | Direita (Formulário) */}
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
-          
-          {/* Coluna Esquerda: Informações de Contato */}
+
           <div className="lg:col-span-5 space-y-6">
             <p className="text-slate-300 text-base leading-relaxed">
               {t.description}
             </p>
 
-            {/* Card E-mail */}
-            <a
-              href="mailto:jonathanbardanca1@gmail.com"
-              className="group relative flex items-center gap-5 p-5 rounded-2xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)]"
-            >
+            <div className="group relative flex items-center gap-5 p-5 rounded-2xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-md">
               <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20 group-hover:border-sky-400/50 transition-colors">
                 <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -79,13 +170,12 @@ export function Contato({ lang }) {
                 <span className="font-mono text-[10px] tracking-wider text-slate-400 uppercase block mb-1">
                   {t.emailLabel}
                 </span>
-                <span className="font-display text-sm sm:text-base font-semibold text-white group-hover:text-sky-400 transition-colors">
-                  jonathanbardanca1@gmail.com
+                <span className="font-display text-sm sm:text-base font-semibold text-white">
+                  {t.emailPrompt}
                 </span>
               </div>
-            </a>
+            </div>
 
-            {/* Card LinkedIn */}
             <a
               href="https://www.linkedin.com/in/SEU-USUARIO"
               target="_blank"
@@ -108,10 +198,9 @@ export function Contato({ lang }) {
             </a>
           </div>
 
-          {/* Coluna Direita: Formulário de Mensagem */}
           <div className="lg:col-span-7">
             <div className="relative rounded-2xl border border-slate-800/80 bg-slate-900/60 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
-              
+
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h3 className="font-display text-xl font-semibold text-white">
@@ -128,50 +217,93 @@ export function Contato({ lang }) {
                 </div>
               </div>
 
-              <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    type="text"
+                    name="_gotcha"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block font-mono text-xs text-slate-300 mb-2">
+                    <label htmlFor="contact-name" className="block font-mono text-xs text-slate-300 mb-2">
                       {t.nameLabel}
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
+                      name="name"
+                      autoComplete="name"
+                      maxLength={25}
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
+                      onBlur={handleFieldBlur}
+                      onChange={handleFieldChange}
                       placeholder={t.namePlaceholder}
                       className="w-full rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none transition-colors"
                     />
+                    {fieldErrors.name && <p id="contact-name-error" className="mt-2 text-xs text-rose-300">{fieldErrors.name}</p>}
                   </div>
                   <div>
-                    <label className="block font-mono text-xs text-slate-300 mb-2">
+                    <label htmlFor="contact-email" className="block font-mono text-xs text-slate-300 mb-2">
                       {t.emailInputLabel}
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
+                      name="email"
+                      autoComplete="email"
+                      maxLength={50}
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
+                      onBlur={handleFieldBlur}
+                      onChange={handleFieldChange}
                       placeholder={t.emailPlaceholder}
                       className="w-full rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none transition-colors"
                     />
+                    {fieldErrors.email && <p id="contact-email-error" className="mt-2 text-xs text-rose-300">{fieldErrors.email}</p>}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs text-slate-300 mb-2">
+                  <label htmlFor="contact-message" className="block font-mono text-xs text-slate-300 mb-2">
                     {t.messageLabel}
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     rows={4}
+                    minLength={10}
+                    maxLength={300}
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
+                    onBlur={handleFieldBlur}
+                    onChange={handleFieldChange}
                     placeholder={t.messagePlaceholder}
                     className="w-full rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none transition-colors resize-none"
                   />
+                  {fieldErrors.message && <p id="contact-message-error" className="mt-2 text-xs text-rose-300">{fieldErrors.message}</p>}
                 </div>
 
                 <button
                   type="submit"
+                  disabled={submissionState === 'sending'}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 py-3.5 px-6 font-display text-sm font-semibold text-slate-950 shadow-[0_0_20px_rgba(14,165,233,0.4)] transition duration-300 hover:shadow-[0_0_30px_rgba(56,189,248,0.8)] hover:brightness-110"
                 >
-                  {t.sendButton}
+                  {submissionState === 'sending' ? t.sendingButton : t.sendButton}
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                   </svg>
                 </button>
+                <p aria-live="polite" role={submissionState === 'error' || submissionState === 'invalid' ? 'alert' : 'status'} className="min-h-5 text-sm text-slate-300">
+                  {submissionState === 'success' && t.successMessage}
+                  {submissionState === 'error' && t.errorMessage}
+                  {submissionState === 'invalid' && t.invalidMessage}
+                </p>
               </form>
             </div>
           </div>
@@ -185,10 +317,7 @@ export function Contato({ lang }) {
         />
       </div>
 
-      {/* FOOTER & LINHA NEON NA BORDA INFERIOR */}
       <div className="relative pt-8 border-t border-slate-800/80">
-        
-        {/* Linha Neon Reta Brilhante na Borda Inferior com Sombra Projetada para Cima */}
 
         <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 relative z-10 pb-4">
           <div>
