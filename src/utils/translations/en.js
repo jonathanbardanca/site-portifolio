@@ -52,71 +52,131 @@ export const en = {
   tecnologias: {
     sectionTag: '03 / My tools />',
     title: 'Most used stacks',
-    subtitle: 'Technologies and tools I use daily to architect, develop, and deliver complete web applications.',
+    subtitle: 'Explore the technologies I use to build interfaces, APIs, databases, and complete development workflows.',
+    codePreviewLabel: 'CODE EXAMPLE',
+    dockOpenLabel: 'Explore technologies',
+    dockCloseLabel: 'Close technologies',
     stacks: [
       {
         name: 'React',
         category: 'Front-End',
-        description: 'JavaScript library for building dynamic, componentized, and high-performance user interfaces.',
+        description: 'I build interfaces from reusable components, local state, and composed elements so screens stay clear and easy to evolve.',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
-        image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80',
+        codeLanguage: 'JSX',
+        codeFile: 'ProjectList.jsx',
+        code: `function ProjectList({ projects }) {
+  return projects.map((project) => (
+    <ProjectCard key={project.id} project={project} />
+  ));
+}`,
       },
       {
         name: 'JavaScript',
         category: 'Core Language',
-        description: 'Essential language for modern web logic, enabling interactivity on both client and server sides.',
+        description: 'I use JavaScript to transform data, control interactions, and connect interfaces to asynchronous services.',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
-        image: 'https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?auto=format&fit=crop&w=600&q=80',
+        codeLanguage: 'JavaScript',
+        codeFile: 'groupProjects.js',
+        code: `const projectsByYear = projects.reduce((groups, project) => {
+  const year = new Date(project.createdAt).getFullYear();
+  (groups[year] ??= []).push(project);
+  return groups;
+}, {});`,
       },
       {
         name: 'Node.js',
         category: 'Back-End',
-        description: 'Server-side JavaScript runtime environment, ideal for building scalable, fast, and asynchronous APIs.',
+        description: 'I build API routes and server services, organizing business rules and responses for the front end.',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
-        image: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?auto=format&fit=crop&w=600&q=80',
+        codeLanguage: 'JavaScript',
+        codeFile: 'projects.route.js',
+        code: `app.get('/api/projects', async (req, res) => {
+  const projects = await projectService.list();
+  res.json(projects);
+});`,
       },
       {
         name: 'Tailwind CSS',
         category: 'Styling',
-        description: 'Utility-first CSS framework for modern design systems, ensuring rapid development and visual consistency.',
+        description: 'I build responsive interfaces with utility classes, interaction states, and consistent visual patterns across components.',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-        image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80',
+        codeLanguage: 'JSX + Tailwind',
+        codeFile: 'ProjectCard.jsx',
+        code: `<article className="rounded-xl border border-slate-800
+  bg-slate-950 p-6 transition hover:border-sky-400">
+  <h2 className="text-xl font-semibold text-white">
+    My project
+  </h2>
+</article>`,
       },
       {
         name: 'PostgreSQL',
         category: 'Database',
-        description: 'Robust relational database management system focused on reliability, data integrity, and query performance.',
+        description: 'I structure relational data and write joins and filters to retrieve information consistently.',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
-        image: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=600&q=80',
+        codeLanguage: 'SQL',
+        codeFile: 'published-projects.sql',
+        code: `SELECT projects.title, users.name
+FROM projects
+JOIN users ON users.id = projects.user_id
+WHERE projects.status = 'published'
+ORDER BY projects.created_at DESC;`,
       },
       {
         name: 'Git',
         category: 'Version Control',
-        description: 'Distributed version control system to track changes in source code.',
+        description: 'I organize work into branches and small commits to track changes and keep a readable project history.',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
-        image: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=600&q=80',
+        codeLanguage: 'Shell',
+        codeFile: 'terminal',
+        code: `git switch -c feat/project-card
+git add src/components/Projetos.jsx
+git commit -m "feat: add project card"`,
       },
       {
         name: 'GitHub',
         category: 'Collaboration',
-        description: 'Git-based source code hosting platform and collaboration tool with CI/CD workflows.',
+        description: 'I host repositories and collaborate through pull requests, code reviews, issues, and continuous integration workflows.',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
-        image: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&w=600&q=80',
+        codeLanguage: 'YAML',
+        codeFile: '.github/workflows/ci.yml',
+        code: `name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm run build`,
       },
       {
         name: 'Figma',
         category: 'UI/UX Design',
-        description: 'Interface design platform for prototyping, layout testing, responsive grids, and visual identity definition.',
+        description: 'I plan flows and prototypes, organize visual components, and check spacing and hierarchy before implementation.',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg',
-        image: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=600&q=80',
+        codeLanguage: 'Design Tokens',
+        codeFile: 'tokens.css',
+        code: `:root {
+  --color-primary: #38bdf8;
+  --color-surface: #060f1f;
+  --radius-card: 1rem;
+  --space-section: 6rem;
+}`,
       },
       {
         name: 'OpenAI',
         category: 'Artificial Intelligence',
-        description: 'Integration with advanced AI models for automated text generation, smart assistants, and generative features.',
+        description: 'I integrate models through APIs to create generative features, send instructions, and process responses in applications.',
         icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg',
         isMonochrome: true,
-        image: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=600&q=80',
+        codeLanguage: 'JavaScript',
+        codeFile: 'generateSummary.js',
+        code: `const response = await client.responses.create({
+  model: 'gpt-4.1-mini',
+  input: 'Summarize this project in three points.',
+});
+
+return response.output_text;`,
       },
     ],
   },

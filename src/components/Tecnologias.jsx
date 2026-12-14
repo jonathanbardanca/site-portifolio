@@ -1,107 +1,141 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { translations } from '../utils/translations.js';
+import { FloatingTechDock } from './FloatingTechDock.jsx';
+
+const syntaxTokenPattern = /(\/\/.*|`[^`]*`|'[^']*'|"[^"]*"|\b(?:async|await|const|let|var|return|function|new|from|import|export|default|if|else|true|false|null|undefined|SELECT|FROM|JOIN|ON|WHERE|ORDER|BY|DESC|name|jobs|steps|runs-on|uses|run)\b|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$]*(?=\s*\()|[{}()[\].,;:=<>+*?-])/g;
+
+function highlightCodeLine(line, lineIndex) {
+  const tokens = [];
+  let cursor = 0;
+
+  for (const match of line.matchAll(syntaxTokenPattern)) {
+    const [token] = match;
+    const start = match.index;
+    if (start > cursor) tokens.push({ text: line.slice(cursor, start), color: 'text-slate-300' });
+
+    let color = 'text-emerald-300';
+    if (/^(\/\/|`|'|")/.test(token)) color = 'text-amber-300';
+    else if (/^\d/.test(token)) color = 'text-amber-200';
+    else if (/^(?:async|await|const|let|var|return|function|new|from|import|export|default|if|else|true|false|null|undefined|SELECT|FROM|JOIN|ON|WHERE|ORDER|BY|DESC)$/.test(token)) color = 'text-pink-400';
+    else if (/^[{}()[\].,;:=<>+*?-]$/.test(token)) color = 'text-pink-300';
+    else if (/^[A-Za-z_$][\w$]*$/.test(token)) color = 'text-emerald-300';
+    tokens.push({ text: token, color });
+    cursor = start + token.length;
+  }
+
+  if (cursor < line.length) tokens.push({ text: line.slice(cursor), color: 'text-slate-300' });
+
+  return tokens.map((token, tokenIndex) => (
+    <span key={`${lineIndex}-${tokenIndex}`} className={token.color}>{token.text}</span>
+  ));
+}
 
 export function Tecnologias({ lang }) {
   const t = translations[lang].tecnologias;
-  const [activeStack, setActiveStack] = useState(t.stacks[0]);
+  const [activeStackName, setActiveStackName] = useState(t.stacks[0].name);
+  const activeStack = t.stacks.find((stack) => stack.name === activeStackName) ?? t.stacks[0];
 
   return (
     <section
       id="tecnologias"
       aria-labelledby="tecnologias-heading"
-      className="relative bg-bg-primary py-24 px-4 overflow-hidden"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-bg-primary px-3 py-6 sm:px-4 sm:py-14"
     >
-
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-20 right-0 h-[500px] w-[500px] rounded-full bg-sky-500/15 blur-[140px]"
       />
 
-      <div className="mx-auto max-w-6xl">
-
-        <div className="mb-14">
-          <span className="font-mono text-xs font-semibold tracking-wider text-sky-400 uppercase">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col">
+        <header className="mb-3 text-center sm:mb-7">
+          <span className="font-mono text-[10px] font-semibold tracking-wider text-sky-400 uppercase sm:text-xs">
             {t.sectionTag}
           </span>
           <h2
             id="tecnologias-heading"
-            className="mt-3 font-display text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-5xl"
+            className="mt-1.5 font-display text-2xl font-medium tracking-tight text-white sm:mt-3 sm:text-4xl lg:text-5xl"
           >
             {t.title}
           </h2>
-          <p className="mt-3 max-w-xl text-sm sm:text-base text-slate-400">
+          <p className="mx-auto mt-1.5 max-w-2xl text-xs leading-relaxed text-slate-400 sm:mt-3 sm:text-base">
             {t.subtitle}
           </p>
-        </div>
+        </header>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
-
-          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {t.stacks.map((stack, index) => {
-              const isSelected = activeStack.name === stack.name;
-              return (
-                <div
-                  key={index}
-                  onMouseEnter={() => setActiveStack(stack)}
-                  onClick={() => setActiveStack(stack)}
-                  className={`group relative flex flex-col items-center justify-center p-5 rounded-2xl border bg-slate-900/60 backdrop-blur-md cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_30px_rgba(56,189,248,0.25)] ${
-                    isSelected
-                      ? 'border-sky-400/80 shadow-[0_0_25px_rgba(56,189,248,0.3)] bg-slate-800/80'
-                      : 'border-slate-800/80 hover:border-sky-400/50'
-                  }`}
-                >
-
-                  <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/10 p-2.5 border border-sky-500/20 group-hover:border-sky-400/60 transition-colors">
-                    <img
-                      src={stack.icon}
-                      alt={stack.name}
-                      className={`h-7 w-7 object-contain ${
-                        stack.isMonochrome ? 'brightness-0 invert' : ''
-                      }`}
-                    />
+        <div className="mx-auto w-full max-w-5xl">
+          <AnimatePresence mode="wait">
+            <motion.article
+              key={activeStack.name}
+              initial={{ opacity: 0, y: 14, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.99 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/70 shadow-[0_20px_80px_rgba(0,0,0,0.42)] backdrop-blur-xl"
+            >
+              <figure className="relative overflow-hidden border-b border-slate-800/90 bg-[#050B16] p-2 sm:p-4">
+                <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#080E1A] shadow-[0_0_35px_rgba(56,189,248,0.08)]">
+                  <div className="flex h-8 items-center justify-between border-b border-slate-800 bg-slate-900/80 px-3 sm:h-11 sm:px-5">
+                    <div aria-hidden="true" className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                    </div>
+                    <span className="truncate px-3 font-mono text-[10px] text-slate-400 sm:text-xs">
+                      {activeStack.codeFile}
+                    </span>
+                    <span className="shrink-0 font-mono text-[10px] text-sky-400 sm:text-xs">
+                      {activeStack.codeLanguage}
+                    </span>
                   </div>
 
-                  <span className="font-display text-sm font-medium text-white group-hover:text-sky-400 transition-colors text-center">
-                    {stack.name}
-                  </span>
-
-                  <span className="mt-1 font-mono text-[10px] text-slate-400 text-center">
-                    {stack.category}
-                  </span>
+                  <div className="h-32 overflow-x-auto px-2 py-2 sm:h-56 sm:px-4 sm:py-4">
+                    <pre
+                      aria-label={`${t.codePreviewLabel}: ${activeStack.name}`}
+                      className="w-max min-w-full font-mono text-[9px] leading-4 text-slate-200 sm:text-xs sm:leading-6"
+                    >
+                      <code>
+                        {activeStack.code.split('\n').map((line, index) => (
+                          <span key={`${activeStack.name}-${index}`} className="block whitespace-pre">
+                            <span aria-hidden="true" className="mr-2 inline-block w-4 select-none text-right text-slate-600 sm:mr-4">
+                              {index + 1}
+                            </span>
+                            {line ? highlightCodeLine(line, index) : ' '}
+                          </span>
+                        ))}
+                      </code>
+                    </pre>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
+                <figcaption className="sr-only">
+                  {t.codePreviewLabel}: {activeStack.name}
+                </figcaption>
+              </figure>
 
-          <div className="lg:col-span-5 sticky top-24">
-            <div className="overflow-hidden rounded-2xl border border-sky-500/30 bg-slate-900/80 p-5 backdrop-blur-md shadow-[0_0_40px_rgba(14,165,233,0.15)] transition-all duration-300">
-
-              <div className="relative h-60 w-full overflow-hidden rounded-xl border border-slate-700/60 bg-slate-950">
-                <img
-                  src={activeStack.image}
-                  alt={activeStack.name}
-                  className="h-full w-full object-cover opacity-90 transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060F1F] via-transparent to-transparent opacity-80" />
-
-                <span className="absolute top-3 left-3 rounded-full border border-sky-400/40 bg-slate-950/80 px-3 py-1 font-mono text-xs text-sky-400 backdrop-blur-md">
-                  {activeStack.category}
-                </span>
-              </div>
-
-              <div className="mt-5 space-y-3">
-                <h3 className="font-display text-2xl font-semibold text-white tracking-tight flex items-center justify-between">
-                  {activeStack.name}
-                  <span className="font-mono text-xs text-sky-400/80 font-normal">Stack Info</span>
-                </h3>
-                <p className="text-slate-300 text-sm leading-relaxed">
+              <div className="flex flex-row items-center gap-3 p-3 sm:items-end sm:justify-between sm:gap-6 sm:px-6 sm:py-4">
+                <div>
+                  <span className="font-mono text-[9px] font-semibold tracking-[0.18em] text-sky-400 uppercase sm:text-[10px]">
+                    {activeStack.category}
+                  </span>
+                  <h3 className="mt-0.5 font-display text-base font-semibold tracking-tight text-white sm:mt-1 sm:text-2xl">
+                    {activeStack.name}
+                  </h3>
+                </div>
+                <p className="line-clamp-3 min-h-12 flex-1 text-[10px] leading-snug text-slate-300 sm:min-h-12 sm:max-w-3xl sm:text-right sm:text-sm sm:leading-relaxed">
                   {activeStack.description}
                 </p>
               </div>
+            </motion.article>
+          </AnimatePresence>
 
-            </div>
+          <div className="mt-1 sm:mt-6">
+            <FloatingTechDock
+              stacks={t.stacks}
+              activeStackName={activeStack.name}
+              openLabel={t.dockOpenLabel}
+              onSelect={setActiveStackName}
+            />
           </div>
-
         </div>
       </div>
     </section>

@@ -1,9 +1,31 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { translations } from "../utils/translations.js";
 
 export function Header({ lang, onToggleLang }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
   const t = translations[lang].nav;
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    function closeOnOutsidePointer(event) {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
+    }
+
+    function closeOnEscape(event) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
 
   const navItems = [
     { label: t.home, href: "#home" },
@@ -15,12 +37,7 @@ export function Header({ lang, onToggleLang }) {
   ];
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-100 mx-auto max-w-6xl px-4">
-
-      <div 
-        aria-hidden="true" 
-        className="pointer-events-none absolute -top-10 right-0 -z-10 h-64 w-80 rounded-full bg-sky-500/25 blur-[95px] animate-light-down"
-      />
+    <header ref={headerRef} className="fixed top-4 left-0 right-0 z-100 mx-auto max-w-6xl px-4">
 
       <nav
         aria-label={t.ariaLabel}
@@ -106,11 +123,16 @@ export function Header({ lang, onToggleLang }) {
         </button>
       </nav>
 
-      {menuOpen && (
-        <div
-          id="mobile-menu"
-          className="mt-2 rounded-2xl border border-slate-800 bg-[#060C18]/95 p-5 backdrop-blur-md md:hidden"
-        >
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, height: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, height: "auto", y: 0, scale: 1 }}
+            exit={{ opacity: 0, height: 0, y: -6, scale: 0.985 }}
+            transition={{ type: "spring", stiffness: 340, damping: 30, mass: 0.8 }}
+            className="mt-2 overflow-hidden rounded-2xl border border-slate-800 bg-[#060C18]/95 p-5 backdrop-blur-md md:hidden"
+          >
           <ul className="flex flex-col gap-4">
             {navItems.map((item) => (
               <li key={item.href}>
@@ -141,8 +163,9 @@ export function Header({ lang, onToggleLang }) {
               {t.downloadCV}
             </a>
           </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

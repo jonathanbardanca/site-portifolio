@@ -134,7 +134,6 @@ export function Contato({ lang }) {
   return (
     <section
       id="contato"
-      ref={sectionRef}
       aria-labelledby="contato-heading"
       className="relative bg-[#060F1F] pt-24 pb-2 px-4 overflow-hidden"
     >
@@ -309,20 +308,25 @@ export function Contato({ lang }) {
           </div>
 
         </div>
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-400 shadow-[0_-15px_35px_5px_rgba(56,189,248,0.85)] transition-all duration-[1500ms] ${
-            isLit ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-50'
-          }`}
-        />
       </div>
 
-      <div className="relative pt-8 border-t border-slate-800/80">
+      <div ref={sectionRef} className="relative pt-8 border-t border-slate-800/80">
+
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute -top-48 left-1/2 h-48 w-full max-w-5xl -translate-x-1/2 bg-[radial-gradient(ellipse_at_bottom,rgba(56,189,248,0.24)_0%,rgba(56,189,248,0.1)_38%,transparent_74%)] transition-opacity duration-1000 ${isLit ? 'opacity-100' : 'opacity-0'}`}
+        />
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute left-0 right-0 top-0 h-[2px] bg-sky-300 transition-all duration-1000 ${isLit ? 'opacity-100 shadow-[0_0_10px_2px_rgba(56,189,248,0.95),0_0_35px_8px_rgba(56,189,248,0.65)]' : 'opacity-0 shadow-none'}`}
+        />
 
         <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 relative z-10 pb-4">
           <div>
-            <span className="font-display font-semibold text-white tracking-wide">
+            <span className="font-display font-semibold tracking-wide text-white">
+              <span aria-hidden="true">&lt; </span>
               {t.footerAuthor}
+              <span aria-hidden="true" className="text-sky-400"> /&gt;</span>
             </span>
             <p className="font-mono text-xs text-slate-500 mt-1">
               {t.footerRights}
