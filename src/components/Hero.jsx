@@ -37,23 +37,7 @@ export function Hero({ lang }) {
           </motion.h1>
 
           <motion.p {...entrance(-30, 0.22)} className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            {lang === 'pt' ? (
-              <>
-                Desenvolvedor de software focado em{' '}
-                <strong className="font-semibold text-white">JavaScript</strong>,{' '}
-                <strong className="font-semibold text-white">React</strong> e{' '}
-                <strong className="font-semibold text-white">Node.js</strong>. Crio
-                aplicações web completas com atenção a performance e UI/UX.
-              </>
-            ) : (
-              <>
-                Software developer focused on{' '}
-                <strong className="font-semibold text-white">JavaScript</strong>,{' '}
-                <strong className="font-semibold text-white">React</strong>, and{' '}
-                <strong className="font-semibold text-white">Node.js</strong>. I build
-                full-stack web applications with a focus on performance and UI/UX.
-              </>
-            )}
+            {t.description}
           </motion.p>
 
           <motion.div {...entrance(-24, 0.32)} className="mt-8 flex flex-wrap items-center gap-4">
@@ -74,10 +58,10 @@ export function Hero({ lang }) {
 
           <motion.div {...entrance(-20, 0.42)} className="mt-14 flex items-center gap-5 text-slate-400">
             <a
-              href="https://github.com/SEU-USUARIO"
+              href="https://github.com/jonathanbardanca"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub de Jonathan Bardança"
+              aria-label={t.githubLinkLabel}
               className="transition duration-300 hover:text-sky-400 hover:drop-shadow-[0_0_10px_rgba(56,189,248,0.8)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -90,10 +74,10 @@ export function Hero({ lang }) {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/SEU-USUARIO"
+              href="https://www.linkedin.com/in/jonathan-bardanca/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn de Jonathan Bardança"
+              aria-label={t.linkedinLinkLabel}
               className="transition duration-300 hover:text-sky-400 hover:drop-shadow-[0_0_10px_rgba(56,189,248,0.8)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -132,7 +116,7 @@ export function Hero({ lang }) {
             <div className="relative h-76 w-76 overflow-hidden rounded-full border-2 border-sky-400/50 shadow-2xl shadow-sky-500/30 sm:h-88 sm:w-88 z-40">
               <img
                 src={fotoPerfil}
-                alt="Retrato de Jonathan Bardança, desenvolvedor de software"
+                alt={t.profileImageAlt}
                 width={380}
                 height={380}
                 fetchPriority="high"
@@ -159,10 +143,10 @@ export function Hero({ lang }) {
         transition={{ duration: 0.7, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="mt-14 flex flex-col items-center justify-center"
       >
-        <span className="text-slate-400 font-display text-[10px] tracking-[0.18em]">SCROLL</span>
+        <span className="text-slate-400 font-display text-[10px] tracking-[0.18em]">{t.scrollLabel}</span>
         <a
           href="#sobre"
-          aria-label="Rolar para a seção Sobre"
+          aria-label={t.scrollToAboutLabel}
           className="animate-bounce rounded-full p-1 text-sky-400/70 transition hover:text-sky-400"
         >
           <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">

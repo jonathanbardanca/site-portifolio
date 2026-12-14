@@ -88,13 +88,15 @@ export function Header({ lang, onToggleLang }) {
             </span>
           </button>
 
-          <a
-            href="/curriculo-jonathan-bardanca.pdf"
-            download
-            className="rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_15px_rgba(14,165,233,0.4)] transition duration-300 hover:shadow-[0_0_25px_rgba(56,189,248,0.75)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          <button
+            type="button"
+            disabled
+            aria-label={t.cvUnavailable}
+            title={t.cvUnavailable}
+            className="cursor-not-allowed rounded-full border border-slate-700 bg-slate-900/70 px-5 py-2 text-xs font-semibold text-slate-500 opacity-75"
           >
-            {t.downloadCV}
-          </a>
+            {t.cvUnavailable}
+          </button>
         </div>
 
         <button
@@ -162,13 +164,15 @@ export function Header({ lang, onToggleLang }) {
             >
               PT / EN ({lang.toUpperCase()})
             </button>
-            <a
-              href="/curriculo-jonathan-bardanca.pdf"
-              download
-              className="rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_15px_rgba(14,165,233,0.4)]"
+            <button
+              type="button"
+              disabled
+              aria-label={t.cvUnavailable}
+              title={t.cvUnavailable}
+              className="cursor-not-allowed rounded-full border border-slate-700 bg-slate-900/70 px-5 py-2 text-xs font-semibold text-slate-500 opacity-75"
             >
-              {t.downloadCV}
-            </a>
+              {t.cvUnavailable}
+            </button>
           </div>
           </motion.div>
         )}

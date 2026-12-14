@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: only dark;
+}
+
 @theme {
   --font-display: 'Clash Display', sans-serif;
 

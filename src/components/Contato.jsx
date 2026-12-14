@@ -177,7 +177,7 @@ export function Contato({ lang }) {
             </div>
 
             <a
-              href="https://www.linkedin.com/in/SEU-USUARIO"
+              href="https://www.linkedin.com/in/jonathan-bardanca/"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative flex items-center gap-5 p-5 rounded-2xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/40 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)]"

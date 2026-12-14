@@ -11,6 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+.vercel
+
+# Environment variables and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
 
 # Editor directories and files
 .vscode/*
