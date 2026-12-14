@@ -13,6 +13,7 @@ import { translations } from './utils/translations.js';
 export default function App() {
   const [lang, setLang] = useState("pt");
   const [introVisible, setIntroVisible] = useState(true);
+  const [siteStarted, setSiteStarted] = useState(false);
 
   useEffect(() => {
     const seo = translations[lang].seo;
@@ -29,21 +30,25 @@ export default function App() {
     <div
       className="flow-root min-h-screen w-full overflow-x-clip bg-bg-primary text-white"
     >
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => setSiteStarted(true)}>
         {introVisible && <IntroScreen lang={lang} onComplete={() => setIntroVisible(false)} />}
       </AnimatePresence>
-      <Header lang={lang} onToggleLang={toggleLang} />
-      <main className="w-full">
-        <Hero lang={lang}/>
-        <Sobre lang={lang}/>
-        <Tecnologias lang={lang} />
-        <Projetos lang={lang} />
-        <Experiencias lang={lang} />
-      </main>
+      {siteStarted && (
+        <>
+          <Header lang={lang} onToggleLang={toggleLang} />
+          <main className="w-full">
+            <Hero lang={lang}/>
+            <Sobre lang={lang}/>
+            <Tecnologias lang={lang} />
+            <Projetos lang={lang} />
+            <Experiencias lang={lang} />
+          </main>
 
-      <footer>
-        <Contato lang={lang} />
-      </footer>
+          <footer>
+            <Contato lang={lang} />
+          </footer>
+        </>
+      )}
     </div>
   );
 }
