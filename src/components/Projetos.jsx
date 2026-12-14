@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { translations } from '../utils/translations.js';
+import { SectionReveal } from './SectionReveal.jsx';
 
 export function Projetos({ lang }) {
   const t = translations[lang].projetos;
@@ -7,7 +8,7 @@ export function Projetos({ lang }) {
   const filteredProjects = t.items.filter((item) => item.category === activeTab);
 
   return (
-    <section
+    <SectionReveal
       id="projetos"
       aria-labelledby="projetos-heading"
       className="relative bg-[#060F1F] py-24 px-4 overflow-hidden"
@@ -105,6 +106,6 @@ export function Projetos({ lang }) {
           ))}
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

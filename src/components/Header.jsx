@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { translations } from "../utils/translations.js";
 
 export function Header({ lang, onToggleLang }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
   const t = translations[lang].nav;
 
   useEffect(() => {
@@ -37,7 +38,13 @@ export function Header({ lang, onToggleLang }) {
   ];
 
   return (
-    <header ref={headerRef} className="fixed top-4 left-0 right-0 z-100 mx-auto max-w-6xl px-4">
+    <motion.header
+      ref={headerRef}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -28 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed top-4 left-0 right-0 z-100 mx-auto max-w-6xl px-4"
+    >
 
       <nav
         aria-label={t.ariaLabel}
@@ -166,6 +173,6 @@ export function Header({ lang, onToggleLang }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

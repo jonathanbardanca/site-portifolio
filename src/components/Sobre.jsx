@@ -1,10 +1,11 @@
 import { translations } from '../utils/translations.js';
+import { SectionReveal } from './SectionReveal.jsx';
 
 export function Sobre({ lang }) {
   const t = translations[lang].sobre;
 
   return (
-    <section
+    <SectionReveal
       id="sobre"
       aria-labelledby="sobre-heading"
       className="relative bg-[#060F1F] py-24 px-4 overflow-hidden"
@@ -105,6 +106,6 @@ export function Sobre({ lang }) {
 
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { translations } from '../utils/translations.js';
+import { SectionReveal } from './SectionReveal.jsx';
 
 export function Contato({ lang }) {
   const t = translations[lang].contato;
@@ -132,7 +133,7 @@ export function Contato({ lang }) {
   };
 
   return (
-    <section
+    <SectionReveal
       id="contato"
       aria-labelledby="contato-heading"
       className="relative bg-[#060F1F] pt-24 pb-2 px-4 overflow-hidden"
@@ -314,7 +315,7 @@ export function Contato({ lang }) {
 
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute -top-48 left-1/2 h-48 w-full max-w-5xl -translate-x-1/2 bg-[radial-gradient(ellipse_at_bottom,rgba(56,189,248,0.24)_0%,rgba(56,189,248,0.1)_38%,transparent_74%)] transition-opacity duration-1000 ${isLit ? 'opacity-100' : 'opacity-0'}`}
+          className={`pointer-events-none absolute bottom-full left-0 right-0 h-48 bg-[radial-gradient(ellipse_at_bottom,rgba(56,189,248,0.24)_0%,rgba(56,189,248,0.1)_38%,transparent_74%)] transition-opacity duration-1000 ${isLit ? 'opacity-100' : 'opacity-0'}`}
         />
         <div
           aria-hidden="true"
@@ -345,6 +346,6 @@ export function Contato({ lang }) {
           </a>
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

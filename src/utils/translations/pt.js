@@ -14,6 +14,7 @@ export const pt = {
     contato: 'Contato',
   },
   home: {
+    loadingLabel: 'Carregando portfólio',
     greeting: 'Olá, eu sou',
     role: 'Desenvolvedor Full-Stack',
     description: 'Desenvolvedor de software focado em JavaScript, React e Node.js. Crio aplicações web completas com atenção a performance e UI/UX.',

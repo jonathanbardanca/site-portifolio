@@ -14,6 +14,7 @@ export const en = {
     contato: 'Contact',
   },
   home: {
+    loadingLabel: 'Loading portfolio',
     greeting: 'Hello, I am',
     role: 'Full-Stack Developer',
     description: 'Software developer focused on JavaScript, React, and Node.js. I build full-stack web applications with a focus on performance and UI/UX.',

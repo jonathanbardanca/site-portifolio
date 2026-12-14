@@ -1,10 +1,11 @@
 import { translations } from '../utils/translations.js';
+import { SectionReveal } from './SectionReveal.jsx';
 
 export function Experiencias({ lang }) {
   const t = translations[lang].experiencias;
 
   return (
-    <section
+    <SectionReveal
       id="experiencias"
       aria-labelledby="experiencias-heading"
       className="relative bg-[#040A19] py-28 px-4 overflow-hidden"
@@ -32,9 +33,10 @@ export function Experiencias({ lang }) {
           </p>
         </div>
 
-        <div className="relative">
+        <div className="relative pl-12 md:pl-0">
 
           <div className="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-0.5 bg-gradient-to-b from-sky-500/50 via-sky-500/20 to-transparent hidden md:block" />
+          <div aria-hidden="true" className="absolute bottom-0 left-[19px] top-0 w-0.5 bg-gradient-to-b from-sky-500/60 via-sky-500/30 to-transparent md:hidden" />
 
           <div className="space-y-12">
             {t.items.map((item) => {
@@ -50,6 +52,10 @@ export function Experiencias({ lang }) {
                   <div className="hidden md:block md:w-1/2" />
 
                   <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex h-10 w-10 items-center justify-center rounded-full border border-sky-400/50 bg-[#040A19] shadow-[0_0_15px_rgba(56,189,248,0.4)] z-10">
+                    <span className="h-3 w-3 rounded-full bg-sky-400 animate-pulse" />
+                  </div>
+
+                  <div aria-hidden="true" className="absolute -left-12 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-sky-400/70 bg-[#040A19] shadow-[0_0_18px_rgba(56,189,248,0.45)] md:hidden">
                     <span className="h-3 w-3 rounded-full bg-sky-400 animate-pulse" />
                   </div>
 
@@ -79,6 +85,6 @@ export function Experiencias({ lang }) {
           </div>
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

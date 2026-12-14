@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { translations } from '../utils/translations.js';
 import { FloatingTechDock } from './FloatingTechDock.jsx';
+import { SectionReveal } from './SectionReveal.jsx';
 
 const syntaxTokenPattern = /(\/\/.*|`[^`]*`|'[^']*'|"[^"]*"|\b(?:async|await|const|let|var|return|function|new|from|import|export|default|if|else|true|false|null|undefined|SELECT|FROM|JOIN|ON|WHERE|ORDER|BY|DESC|name|jobs|steps|runs-on|uses|run)\b|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$]*(?=\s*\()|[{}()[\].,;:=<>+*?-])/g;
 
@@ -37,7 +38,7 @@ export function Tecnologias({ lang }) {
   const activeStack = t.stacks.find((stack) => stack.name === activeStackName) ?? t.stacks[0];
 
   return (
-    <section
+    <SectionReveal
       id="tecnologias"
       aria-labelledby="tecnologias-heading"
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-bg-primary px-3 py-6 sm:px-4 sm:py-14"
@@ -138,6 +139,6 @@ export function Tecnologias({ lang }) {
           </div>
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

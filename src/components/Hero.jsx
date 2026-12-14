@@ -1,8 +1,15 @@
 import fotoPerfil from '../assets/foto-perfil.jpg';
+import { motion, useReducedMotion } from 'motion/react';
 import { translations } from '../utils/translations.js';
 
 export function Hero({ lang }) {
   const t = translations[lang].home;
+  const shouldReduceMotion = useReducedMotion();
+  const entrance = (x, delay = 0) => ({
+    initial: shouldReduceMotion ? false : { opacity: 0, x },
+    animate: { opacity: 1, x: 0 },
+    transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+  });
 
   return (
     <section
@@ -18,7 +25,8 @@ export function Hero({ lang }) {
       <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
 
         <div className="lg:col-span-7">
-          <h1
+          <motion.h1
+            {...entrance(-42, 0.12)}
             id="home-heading"
             className="font-display text-5xl font-medium tracking-tight text-white sm:text-6xl lg:text-8xl leading-[1.08]"
           >
@@ -26,9 +34,9 @@ export function Hero({ lang }) {
             <span className="block bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-300 bg-clip-text text-transparent">
               Bardança.
             </span>
-          </h1>
+          </motion.h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <motion.p {...entrance(-30, 0.22)} className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
             {lang === 'pt' ? (
               <>
                 Desenvolvedor de software focado em{' '}
@@ -46,9 +54,9 @@ export function Hero({ lang }) {
                 full-stack web applications with a focus on performance and UI/UX.
               </>
             )}
-          </p>
+          </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <motion.div {...entrance(-24, 0.32)} className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projetos"
               className="inline-flex items-center justify-center gap-2 min-w-[180px] rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_0_20px_rgba(14,165,233,0.4)] transition duration-300 hover:shadow-[0_0_30px_rgba(56,189,248,0.8)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
@@ -62,9 +70,9 @@ export function Hero({ lang }) {
             >
               {t.btnContact}
             </a>
-          </div>
+          </motion.div>
 
-          <div className="mt-14 flex items-center gap-5 text-slate-400">
+          <motion.div {...entrance(-20, 0.42)} className="mt-14 flex items-center gap-5 text-slate-400">
             <a
               href="https://github.com/SEU-USUARIO"
               target="_blank"
@@ -102,10 +110,13 @@ export function Hero({ lang }) {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </a>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="flex justify-center lg:col-span-5 lg:justify-end">
+        <motion.div
+          {...entrance(42, 0.2)}
+          className="flex justify-center lg:col-span-5 lg:justify-end"
+        >
           <div className="relative">
 
             <div
@@ -139,10 +150,15 @@ export function Hero({ lang }) {
               </span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      <div className="mt-14 flex flex-col items-center justify-center">
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-14 flex flex-col items-center justify-center"
+      >
         <span className="text-slate-400 font-display text-[10px] tracking-[0.18em]">SCROLL</span>
         <a
           href="#sobre"
@@ -153,7 +169,7 @@ export function Hero({ lang }) {
             <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
           </svg>
         </a>
-      </div>
+      </motion.div>
     </section>
   );
 }
